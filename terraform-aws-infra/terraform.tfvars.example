@@ -1,0 +1,24 @@
+aws_region   = "us-east-1"
+project_name = "myapp"
+environment  = "dev"
+
+vpc_cidr              = "10.0.0.0/16"
+public_subnet_cidrs   = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs  = ["10.0.11.0/24", "10.0.12.0/24"]
+
+instance_type        = "t3.micro"
+key_name              = ""            # set to an existing EC2 key pair name if you need SSH access
+ssh_allowed_cidr      = "0.0.0.0/0"    # restrict this to your IP/VPN range in real use
+
+asg_min_size         = 2
+asg_max_size         = 4
+asg_desired_capacity = 2
+
+db_engine             = "mysql"
+db_engine_version     = "8.0"
+db_instance_class     = "db.t3.micro"
+db_allocated_storage  = 20
+db_name               = "appdb"
+db_username           = "admin"
+db_password           = "ChangeMe123!"   # do NOT commit real secrets - use a secrets manager or env var instead
+db_multi_az           = false
